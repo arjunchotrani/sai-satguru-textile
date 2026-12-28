@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Logo } from './Logo';
 import { CONTACT_INFO } from '../lib/constants';
+import { POLICY_LINKS } from './PolicyPage';
 import { Instagram, Facebook } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -50,11 +51,13 @@ export const Footer: React.FC = () => {
                   About Us
                 </Link>
               </li>
-              <li>
-                <Link href="/terms-and-condition" className="text-xs uppercase tracking-widest text-white/60 hover:text-[#d4af37] transition-colors block">
-                  Terms & Conditions
-                </Link>
-              </li>
+              {POLICY_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-xs uppercase tracking-widest text-white/60 hover:text-[#d4af37] transition-colors block">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
